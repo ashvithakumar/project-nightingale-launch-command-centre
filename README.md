@@ -2,84 +2,142 @@
 
 ## Overview
 
-Project Nightingale is a multi-agent conversational AI assistant designed to support stakeholders during a product launch.
+Project Nightingale is a multi-agent, voice-enabled AI assistant built using ElevenLabs Conversational AI.
 
-It acts as a centralized launch command center, helping teams access information across engineering readiness, go-to-market execution, and executive reporting through a voice-enabled conversational interface.
+It acts as a centralized launch command center, helping stakeholders retrieve information about engineering readiness, go-to-market execution, and executive reporting through natural voice conversations.
 
-## Problem Statement
+Follow the instructions below to download the project, configure it in ElevenLabs, and run the AI assistant.
 
-Large product launches involve multiple teams, dependencies, risks, and stakeholders. Accessing accurate launch information across different functions can be challenging.
+---
 
-Project Nightingale addresses this by providing a conversational interface that routes stakeholder questions to specialized AI agents.
+## Prerequisites
 
-## Architecture
+Before getting started, make sure you have:
 
-The solution consists of four main components:
+- A GitHub account.
+- An ElevenLabs account: https://elevenlabs.io/
+- Node.js and npm installed (for the ElevenLabs CLI workflow).
+- Access to the project repository.
 
-1. **Greeter Agent**
-   - Understands incoming user queries.
-   - Identifies the relevant business domain.
-   - Routes questions to the appropriate specialist.
+## Step 1: Download the Project from GitHub
 
-2. **Technical Readiness Specialist**
-   - Engineering sprint progress.
-   - QA status and bug tracking.
-   - Architecture and API performance.
-   - Deployment and rollback readiness.
+1. Open the Project Nightingale GitHub repository.
+2. Click the green **Code** button.
+3. Select **Download ZIP**.
+4. Extract the downloaded ZIP file to a folder on your computer.
+5. Open the extracted project folder.
 
-3. **GTM & Marketing Specialist**
-   - Marketing campaigns.
-   - Go-to-market strategy.
-   - Sales enablement.
-   - Messaging and competitive positioning.
+Alternatively, clone the repository using Git:
 
-4. **Executive Briefing Specialist**
-   - Overall launch status.
-   - Key milestones.
-   - Risks and dependencies.
-   - Executive-level reporting.
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-## Key Capabilities
+Replace `YOUR_GITHUB_REPOSITORY_URL` with the repository URL.
 
-- Multi-agent orchestration.
-- Intelligent query routing.
-- Voice-based conversational interface.
-- Domain-specific prompt engineering.
-- Knowledge-base-grounded responses.
-- Role-specific information delivery.
+## Step 2: Install the ElevenLabs CLI
 
-## Technology & Configuration
+ElevenLabs provides a Command Line Interface (CLI) to create, manage, and synchronize conversational AI agents.
 
-Based on the current agent configuration:
+Open your terminal and run:
 
-- **Voice AI:** ElevenLabs
-- **Conversational LLM:** DeepSeek V4.1 Flash
-- **Analysis LLM:** Gemini 2.5 Flash
-- **Knowledge Retrieval:** RAG configuration
-- **Workflow:** Multi-agent routing
-- **Configuration Format:** JSON
+```bash
+npm install -g @elevenlabs/cli
+```
 
-## Workflow
+Verify the installation:
 
-User Query → Greeter Agent → Intent Classification → Specialist Agent → Contextual Response
+```bash
+elevenlabs --version
+```
 
+Official documentation: https://elevenlabs.io/docs/eleven-agents/operate/cli
 
-## Business Value
+## Step 3: Connect Your ElevenLabs Account
 
-- Reduces the effort required to locate launch information.
-- Provides stakeholders with domain-specific responses.
-- Improves accessibility of engineering and business updates.
-- Supports faster communication and decision-making.
+Authenticate the CLI with your ElevenLabs account:
 
-## Future Enhancements
+```bash
+elevenlabs auth login
+```
 
-- Integration with live project management systems.
-- Automated launch health dashboards.
-- Real-time risk and dependency tracking.
-- Enhanced analytics and stakeholder reporting.
+Follow the authentication instructions in your browser.
+
+Once authenticated, the CLI can communicate with your ElevenLabs account.
+
+## Step 4: Import the Project Configuration
+
+Navigate to the extracted Project Nightingale folder in your terminal:
+
+```bash
+cd path/to/project-nightingale
+```
+
+If the repository contains an ElevenLabs Agents-as-Code project structure (`agents.json`, `tools.json`, and the associated configuration folders), synchronize the project with ElevenLabs using:
+
+```bash
+elevenlabs agents push
+```
+
+To preview the changes before uploading:
+
+```bash
+elevenlabs agents push --dry-run
+```
+
+**Important:** The repository must contain a valid ElevenLabs Agents-as-Code configuration for this command to work. A standalone JSON configuration or architecture document is not automatically an importable agent project.
+
+## Step 5: Configure the AI Agents
+
+Once the configurations are available in ElevenLabs, review the agent settings and ensure the required models, voices, prompts, tools, and knowledge sources are configured.
+
+Project Nightingale consists of four specialized agents:
+
+1. **Greeter Agent** – Understands the user's query and routes it to the appropriate specialist.
+2. **Technical Readiness Specialist** – Handles engineering progress, QA status, bugs, architecture, and deployment readiness.
+3. **GTM & Marketing Specialist** – Handles marketing campaigns, sales enablement, and go-to-market strategy.
+4. **Executive Briefing Specialist** – Provides launch summaries, milestones, risks, dependencies, and executive updates.
+
+The current intended model configuration is:
+
+- Voice AI: ElevenLabs
+- Conversational LLM: DeepSeek V4.1 Flash
+- Analysis LLM: Gemini 2.5 Flash
+- Knowledge Retrieval: RAG
+
+Model availability and configuration should be verified in your ElevenLabs account.
+
+## Step 6: Run and Test Project Nightingale
+
+1. Open the ElevenLabs dashboard.
+2. Navigate to Conversational AI / Agents.
+3. Open the Project Nightingale agent or workflow.
+4. Review the configuration and confirm that all required agents and connections are available.
+5. Use the dashboard's testing interface to start a conversation.
+6. Allow microphone access if prompted.
+7. Ask questions relating to engineering readiness, marketing execution, or overall launch status.
+
+### Sample Questions
+
+- What is the current engineering readiness status?
+- Are there any critical bugs blocking the launch?
+- What are the outstanding dependencies?
+- What is the current go-to-market strategy?
+- Can you provide an executive summary of launch readiness?
+
+---
+
+## Expected Workflow
+
+User Voice Query → Greeter Agent → Intent Classification → Specialist Agent → Contextual Voice Response
+
+## Troubleshooting
+
+- **Authentication issues:** Run `elevenlabs auth status` and verify your account connection.
+- **Configuration errors:** Verify that the project contains the required agent registry and configuration files.
+- **Missing models:** Check model availability and update the configuration to a supported model.
+- **Agent execution issues:** Verify that all required tools, knowledge bases, and agent connections are configured.
 
 ## Project Status
 
-Initial multi-agent configuration and workflow definition completed.
-
-Further integration, knowledge-base setup, and end-to-end validation are planned.
+Project Nightingale demonstrates a multi-agent conversational AI architecture for product launch management. The repository provides the project configuration and setup instructions required to bring the assistant into the ElevenLabs environment.
